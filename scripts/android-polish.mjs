@@ -12,7 +12,9 @@ if(!pkg)throw new Error('Android Java package not found');
 const code=`package ${pkg};
 
 import android.os.Bundle;
+import android.graphics.Color;
 import android.view.View;
+import android.widget.FrameLayout;
 import com.getcapacitor.BridgeActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,19 +26,24 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    // Android 15/16 may draw edge-to-edge by default. Place the entire WebView
-    // between status and navigation bars, including gesture-navigation devices.
+    // Android 15+ renders apps edge-to-edge. Inset the CONTENT CONTAINER,
+    // not the WebView; padding WebView itself leaves the HTML drawing under
+    // the status bar and can misplace fixed bottom navigation.
     WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+    getWindow().getDecorView().setBackgroundColor(Color.rgb(248,245,237));
     WindowInsetsControllerCompat controller = new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
     controller.setAppearanceLightStatusBars(true);
     controller.setAppearanceLightNavigationBars(true);
-    View web = getBridge().getWebView();
-    ViewCompat.setOnApplyWindowInsetsListener(web, (view, insets) -> {
-      Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+    FrameLayout content = findViewById(android.R.id.content);
+    content.setBackgroundColor(Color.rgb(248,245,237));
+    ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
+      Insets bars = insets.getInsets(WindowInsetsCompat.Type.statusBars()
+        | WindowInsetsCompat.Type.navigationBars()
+        | WindowInsetsCompat.Type.displayCutout());
       view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
       return insets;
     });
-    ViewCompat.requestApplyInsets(web);
+    ViewCompat.requestApplyInsets(content);
   }
 }
 `;
@@ -44,4 +51,4 @@ fs.writeFileSync(main,code);
 // Change visible Android launcher label while retaining unique package name.
 const strings=path.join(dest,'values','strings.xml');
 if(fs.existsSync(strings)){let s=fs.readFileSync(strings,'utf8');s=s.replace(/(<string name="app_name">)[^<]*(<\/string>)/,'$1Dekor Ideas$2');s=s.replace(/(<string name="title_activity_main">)[^<]*(<\/string>)/,'$1Dekor Ideas$2');fs.writeFileSync(strings,s)}
-console.log('Applied genuine Dekor Ideas app icon, name and Android safe areas.');
+console.log('Applied Dekor Ideas launcher branding and Android content-container insets.');

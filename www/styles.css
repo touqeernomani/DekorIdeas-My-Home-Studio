@@ -64,3 +64,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a3ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel,.tile,#nav .nav{transition:none}}
 /* When Android WebView is inset natively, do not add browser safe-area padding again */
 @media(max-width:760px){html.native-app .top{padding-top:9px}html.native-app nav#nav{height:var(--app-bottom-nav-height);padding-bottom:8px;padding-left:4px;padding-right:4px}html.native-app main{padding-bottom:110px}html.native-app #toast{bottom:calc(var(--app-bottom-nav-height) + 18px)}}
+
+/* v0.3 mobile layout: native Android reserves the real system-bar insets at
+   the FrameLayout boundary. The five-item navigation lives above those bars. */
+@media (max-width:760px) {
+  :root {--app-bottom-nav-height: 70px;}
+  .top {height:64px;min-height:64px;padding:8px 15px;position:sticky;top:0;}
+  .identity img {width:42px;height:42px;}
+  .identity strong {font-size:20px;line-height:1.1;}
+  .identity small {font-size:8px;letter-spacing:1.45px;}
+  .layout {min-height:calc(100dvh - 64px);}
+  nav#nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    position:fixed;bottom:0;left:0;right:0;height:calc(70px + env(safe-area-inset-bottom, 0px));
+    padding:5px max(5px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));
+    gap:2px;border-top:1px solid #e2e5dc;background:#fffefa;box-shadow:0 -6px 24px #26362012;
+    border-radius:0;align-items:center;z-index:50;}
+  nav#nav button {display:flex;align-items:center;justify-content:center;flex-direction:column;
+    min-width:0;min-height:54px;max-height:60px;gap:5px;padding:6px 2px;border-radius:13px;}
+  nav#nav button svg {width:21px;height:21px;}
+  nav#nav button span {font-size:10.5px;font-weight:600;line-height:1.1;white-space:nowrap;letter-spacing:0;}
+  nav#nav button.active {background:#e9f0e5;color:#2f502c;}
+  main {padding:20px 14px calc(100px + env(safe-area-inset-bottom,0px));}
+  .page-head h1 {font-size:clamp(30px,7.8vw,38px);}
+  .page-head p {font-size:14px;line-height:1.6;}
+  .page-head .primary {min-height:46px;}
+  .tiles {gap:12px;}
+  .tile {min-height:142px;}
+  .note {font-size:13px;padding:15px;}
+  #toast {bottom:calc(87px + env(safe-area-inset-bottom,0px));}
+  /* Native content already avoids both Android bars: do not double-inset. */
+  html.native-app .top {padding-top:8px;}
+  html.native-app nav#nav {height:70px;padding:5px 5px 7px;}
+  html.native-app main {padding-bottom:100px;}
+  html.native-app #toast {bottom:87px;}
+}
+@media(max-width:360px){nav#nav button span{font-size:9.5px;} .identity strong{font-size:19px;}main{padding-left:11px;padding-right:11px;}}

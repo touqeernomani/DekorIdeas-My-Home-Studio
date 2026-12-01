@@ -1,1 +1,19 @@
-{"name":"dekor-ideas-my-home-studio","version":"0.2.0","private":true,"description":"Dekor Ideas home design studio, offline-first web and Android via Capacitor","scripts":{"build":"node scripts/build.mjs","check":"node --check www/app.js && node scripts/check.mjs","android:add":"npx cap add android","android:sync":"npx cap sync android"},"dependencies":{"@capacitor/core":"^8.0.0","@capacitor/android":"^8.0.0"},"devDependencies":{"@capacitor/cli":"^8.0.0"}}
+{
+  "name": "dekor-ideas-my-home-studio",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Dekor Ideas home design studio, offline-first web and Android via Capacitor",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check www/app.js && node scripts/check.mjs",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
