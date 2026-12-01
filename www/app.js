@@ -2,6 +2,20 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], NS='http://www.w3.org/2000/svg';
 const KEY='dekor-studio-v1';
+
+// Apply native inset handling only inside Capacitor. Android WebView itself is inset by MainActivity.
+try { if (window.Capacitor?.isNativePlatform?.()) document.documentElement.classList.add('native-app'); } catch (_) {}
+// Use consistent, legible navigation icons and shorter labels on narrow Android devices.
+const navArt={
+ home:['Explore','<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
+ planner:['Planner','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>'],
+ moodboard:['Boards','<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>'],
+ tools:['Tools','<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2"/>'],
+ guides:['Guides','<path d="M12 6c-4-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-6-1-10 2zM12 6v15"/>'],
+ projects:['Saved','<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>']
+};
+$$('#nav .nav').forEach(btn=>{let it=navArt[btn.dataset.page];if(!it)return;btn.replaceChildren();let icon=document.createElementNS(NS,'svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.innerHTML=it[1];let label=document.createElement('span');label.textContent=it[0];btn.append(icon,label);btn.setAttribute('aria-label',({home:'Explore',planner:'Room Planner',moodboard:'Moodboards',tools:'Tools',guides:'Guides',projects:'My Projects'})[btn.dataset.page]);});
+
 const catalog=[['Sofa',6.5,3,'#91a38b','🛋'],['Sectional',9,5,'#adbaaa','▟'],['Chair',2.8,3,'#c5a37e','▣'],['Coffee table',3.5,2,'#b78c64','▤'],['Dining table',5.5,3,'#ba9770','▥'],['Bed',5,6.5,'#c7c0aa','▦'],['Rug',8,10,'#ddd9c5','▧'],['Desk',4,2,'#b2a58d','▰'],['Plant',2,2,'#8fa789','✿'],['Bookshelf',4,1.5,'#a58e72','▥']];
 const defaultMood=[{id:'m1',type:'color',x:5,y:10,w:24,h:22,color:'#637c58',label:'Olive'},{id:'m2',type:'color',x:32,y:10,w:24,h:22,color:'#e3d6bb',label:'Sand'},{id:'m3',type:'color',x:59,y:10,w:24,h:22,color:'#bf9362',label:'Warm wood'},{id:'m4',type:'product',x:12,y:42,w:32,h:35,label:'Linen sofa'},{id:'m5',type:'note',x:51,y:43,w:37,h:26,label:'Natural textures\nWarm light\nSoft greens'}];
 const makeRoom=()=>({name:'My Living Room',w:12,h:14,wall:'#e9e3d7',items:[]});
