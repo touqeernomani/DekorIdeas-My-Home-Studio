@@ -290,3 +290,7 @@ html,body{max-width:100%;overflow-x:clip}
   #planner .studio-details .catalog button{font-size:12px}
   #planner .selection-dock{padding:12px}
 }
+
+/* Google Play privacy disclosure: visible within the Explore page */
+.app-privacy-link { padding: 14px 12px 22px; text-align: center; font-size: 0.9rem; line-height: 1.6; }
+.app-privacy-link a { color: #243c30; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
