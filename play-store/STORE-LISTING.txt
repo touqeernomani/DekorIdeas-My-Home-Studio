@@ -1,0 +1,35 @@
+DEKOR IDEAS — MY HOME STUDIO
+Proposed Google Play store listing for the working free app. Review to ensure every claim is true in the final build.
+
+App name (30 characters max): Dekor Ideas: My Home Studio
+Short description (80 characters max): Plan rooms, build moodboards and explore home design ideas.
+
+Full description:
+Bring your decorating ideas together in Dekor Ideas: My Home Studio, an easy-to-use home planning toolkit.
+
+• Arrange furniture in a visual 2D room planner.
+• Create moodboards using colors, notes and inspiration items.
+• Use practical paint, wallpaper and furniture-fit calculators.
+• Explore color combinations and decorating guides.
+• Save your room plans and moodboards locally on your device.
+• Export your designs as images using your phone’s share options.
+
+Start with a room layout, experiment with arrangements, and keep your decorating ideas organized—all in one place.
+
+Your projects are stored on your device. The app currently does not include cloud synchronization or live 3D or camera AR. An optional Pro membership preview may appear, but in-app purchasing is not enabled in this release.
+
+Web: https://dekorideas.com/
+
+Suggested category: House & Home (verify available category in Play Console)
+Price: Free
+Ads: No in-app ads detected in the reviewed code (verify final app configuration)
+Target audience: Adults / general audience (choose accurately in Console)
+Contains external website links: Yes
+
+Assets to prepare:
+- High-resolution app icon: 512×512 PNG (use botanical logo, check crop/transparency and Google branding rules).
+- Feature graphic: 1024×500 PNG/JPEG.
+- Minimum 2 genuine phone screenshots, ideally 4–8 showing Explore, Room Planner, Moodboards, Tools, Saved Projects. Capture from real APK, not UI mockups.
+- Contact email and live privacy policy URL.
+
+Never advertise unavailable features (subscriptions, cloud sync, live 3D, AR) as currently functional.
